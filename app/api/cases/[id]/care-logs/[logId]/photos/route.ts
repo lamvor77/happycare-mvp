@@ -166,6 +166,10 @@ export async function POST(
 
   // 일지 1건당 1장이다. 교체하려면 먼저 삭제해야 한다 — 덮어쓰기를 허용하면
   // 이전 파일이 Storage에 남아 고아가 된다.
+  //
+  // 이 검사는 원자적이지 않다 — 같은 일지에 두 요청이 동시에 오면 둘 다
+  // 0장을 보고 통과할 수 있다. 최종 보장은 DB의 UNIQUE(log_id)가 하고,
+  // 아래 insert가 23505로 실패하면 방금 올린 파일을 지우고 같은 409를 준다.
   const { count: existingCount } = await admin
     .from("care_log_photos")
     .select("*", { count: "exact", head: true })
@@ -204,6 +208,15 @@ export async function POST(
   if (insertError) {
     // DB 기록에 실패하면 방금 올린 파일을 되돌려 고아 파일을 남기지 않는다.
     await admin.storage.from(CARE_LOG_PHOTO_BUCKET).remove([storagePath]);
+
+    // UNIQUE(log_id) 위반 = 동시 업로드에서 다른 요청이 먼저 들어갔다.
+    // 사용자에게는 위의 사전 검사와 같은 안내를 준다.
+    if (insertError.code === "23505") {
+      return NextResponse.json(
+        { error: "이미 사진이 첨부되어 있습니다. 삭제 후 다시 첨부해주세요." },
+        { status: 409 }
+      );
+    }
 
     console.error("care_log_photos insert 실패:", insertError.message);
     return NextResponse.json(

@@ -517,7 +517,7 @@ export default function CareLogClient({
           <h2 className="font-bold mb-2">사진 첨부 (선택)</h2>
 
           <p className="mb-4 text-sm text-gray-600">
-            간병 현장 사진을 1장 첨부할 수 있습니다. 첨부하지 않아도 일지는
+            사진은 하루에 1장까지 첨부할 수 있습니다. 첨부하지 않아도 일지는
             저장됩니다.
           </p>
 
