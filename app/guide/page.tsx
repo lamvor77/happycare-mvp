@@ -234,23 +234,19 @@ export default function GuidePage() {
           <Highlight>실제로 수행한 간병 내용만 기록해 주세요.</Highlight>
         </Step>
 
-        <Step number="4" title="위치정보 이용 여부를 선택하세요">
+        <Step number="4" title="위치정보를 확인하면 기록의 신뢰도를 높일 수 있어요">
           <p className="text-[13px] text-gray-800 leading-snug">
-            간병일지 작성 시 위치정보 이용에 동의할지 선택합니다.
+            간병일지 작성 시 위치정보 이용 여부를 선택할 수 있습니다.
           </p>
 
-          <ul className="text-[13px] text-gray-800 leading-snug space-y-1">
-            <li>
-              <b>동의</b> → 작성 시점의 위치를 확인해 위도·경도와 확인 시각이
-              함께 기록됩니다.
-            </li>
-            <li>
-              <b>거부</b> → 위치정보 없이 간병일지를 작성할 수 있습니다.
-            </li>
-          </ul>
+          <p className="text-[13px] text-gray-800 leading-snug">
+            위치정보 이용에 동의하면 작성 시점의 위치와 확인 시각이 함께
+            기록되어 간병일지의 신뢰도를 높이는 데 도움이 됩니다.
+          </p>
 
           <Highlight>
-            위치정보 이용에 동의하지 않아도 간병일지는 작성할 수 있습니다.
+            위치정보 이용에 동의하지 않아도 간병일지는 정상적으로 작성할 수
+            있습니다.
           </Highlight>
         </Step>
 
