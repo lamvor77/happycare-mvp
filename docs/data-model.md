@@ -529,6 +529,7 @@ RLS(`is_admin()`)를 그대로 통과해서 쓴다.
 | 경로 | 인증 | 비고 |
 | --- | --- | --- |
 | `GET /api/hospitals/lookup` | 없음(공개) | QR 토큰/코드로 병원 최소 정보 조회 |
+| `GET /guide` | 없음(공개) | **신규(2026-09-07)**. 사용방법 안내 전용 정적 페이지. DB·세션·QR 증표를 보지 않고, 작성/내 사례/가족 참여로 가는 직접 링크를 두지 않는다(QR-only 우회 방지). `/log` 안내 박스의 "자세한 사용방법 보기" 링크에서 진입 |
 | `GET /log/enter` | 없음(공개) | **신규(2026-09-05)**. `q`(qr_token)를 `get_public_hospital_v2`로 재검증하고 활성 병원이면 QR 증표 쿠키 `hc_qr_pass`(HttpOnly, KST 자정·18h 중 빠른 만료)를 심은 뒤 허용 목적지(`/my-cases`, `/case-register`, `/case-join`)로 redirect. `h`(hospital_code)로는 발급하지 않음. `lib/qr-pass.ts`, `lib/qr-entry-next.ts` |
 | `POST /api/google-form-sync` | 시크릿 헤더 | `cases` upsert, service_role |
 | `POST /api/caregiver-auth/send-otp` | 없음(레이트리밋만) | 본문에 `family_code`가 있으면(가족간병인 추가 화면) OTP 생성 전에 `lib/family-code.ts`로 검증 — 잘못된 코드로는 SMS·OTP 레코드가 생기지 않음. 요청자 기준 시도 제한은 `family_code_check_attempts` |

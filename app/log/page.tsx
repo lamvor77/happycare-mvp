@@ -115,6 +115,16 @@ export default async function LogPage({
               </span>
             </li>
           </ol>
+
+          {/* 사용방법 페이지 링크. 주요 버튼 3개와 경쟁하지 않도록 이 안내
+              박스 안의 텍스트 링크로만 둔다 — /guide는 설명 전용이라 병원
+              QR 증표를 만들지 않으며, 그래서 /log/enter를 거치지 않는다. */}
+          <a
+            href="/guide"
+            className="inline-flex items-center gap-1 mt-2 text-[13px] font-bold text-[#D94C72] underline underline-offset-2 min-h-[44px]"
+          >
+            자세한 사용방법 보기 →
+          </a>
         </div>
 
         {/* 주요 액션 3개 — href/동작은 기존 그대로, 보조 문구만 더한다. */}
